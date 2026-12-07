@@ -221,7 +221,9 @@ def compile_kernel() -> Path:
 
 
 def split_signed_128(val: int) -> tuple[int, int]:
-    assert -(1 << 127) <= val < (1 << 127)
+    # Enforce <= 2^120 so 7 * |six128[h]| + |D_B * z7| < 7 * 2^120 + 2^98 < 2^123 << 2^127 - 1!
+    if not (-(1 << 120) <= val <= (1 << 120)):
+        raise OverflowError(f"six128 entry {val} exceeds 2^120 7-deletion headroom bound")
     u = val & ((1 << 128) - 1)
     lo = u & ((1 << 64) - 1)
     hi_u = (u >> 64) & ((1 << 64) - 1)
@@ -399,7 +401,7 @@ def main():
             sub6 = induced_mask(m7, 7, tuple(w for w in range(7) if w != v), t6, ix7)
             tot += six128_py[six_lookup[sub6]]
         z7 = 0
-        # (1, 4): 7 roots * 35 unordered pairs = 245? Wait: 7 * C(6,3)/2 = 70 unordered pairs!
+        # (1, 4): 7 roots * 10 unordered 3+3 leaf partitions = 70 events (70 * 72 = 5040)
         for r in range(7):
             rem = [v for v in range(7) if v != r]
             for c1 in range(1, 6):
@@ -409,7 +411,7 @@ def main():
                     fa = int(f41_idx16[induced_mask(m7, 7, (r,) + U, t4, ix7)])
                     fb = int(f41_idx16[induced_mask(m7, 7, (r,) + V, t4, ix7)])
                     z7 += int(Q1_72_mat[fa, fb])
-        # (3, 5): all 7*6*5 = 210 ordered 3-roots * 3 unordered 2+2 partitions = 630 ordered-root unordered-leaf pairs -> * 8 * 2 = * 16!
+        # (3, 5): 210 ordered 3-roots * 3 unordered 2+2 leaf partitions = 630 events (630 * 8 = 5040)
         idx53 = [{f: i for i, f in enumerate(flags53_ne)}, {f: i for i, f in enumerate(flags53_ed)}]
         for roots in itertools.permutations(range(7), 3):
             sig = (m7 >> ix7[tuple(sorted(roots))]) & 1
@@ -579,8 +581,10 @@ def main():
         assert cert_frac == Fraction(expected["reduced_numerator"], expected["reduced_denominator"])
         assert cert_frac < prev_certified
         prev_certified = cert_frac
+        dec18_trunc = f"0.{(cert_frac.numerator * 10**18) // cert_frac.denominator:018d}"
+        assert dec18_trunc == expected["decimal_18"], f"decimal_18 mismatch: {dec18_trunc} != {expected['decimal_18']}"
         print(f"   [PASS] {expected['stage_id']:22s} | {cert_frac.numerator} / {cert_frac.denominator} "
-              f"= {float(cert_frac):.18f} ({time.time() - tv:.2f}s, pure-bigint cross-checked!)", flush=True)
+              f"= {dec18_trunc}... ({time.time() - tv:.2f}s, pure-bigint cross-checked!)", flush=True)
 
     print(f"\nALL 4 STAGES VERIFIED IN ZERO-FLOAT 128-BIT INTEGER ARITHMETIC ({time.time() - t_start:.2f}s total)!")
     print(f"FINAL CERTIFIED UPPER BOUND: pi(K_4^(3)) <= {prev_certified.numerator} / {prev_certified.denominator} < 0.55773482")

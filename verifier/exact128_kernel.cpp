@@ -1,4 +1,4 @@
-// Clean-room cross-platform C++17 128-bit zero-float exhaustive 13,051,375-extension verifier
+// Standalone cross-platform C++17 128-bit zero-float exhaustive 13,051,375-extension verifier
 // for Order-7 K_4^(3)-free flag-algebra certificates.
 // Supports GCC/Clang (__int128) on Linux/macOS and MSVC (_umul128) on Windows x64.
 // Zero floating-point types or operations appear anywhere in this file.
@@ -100,7 +100,7 @@ struct ExactSevenUniverse {
     uint64_t base7[964]{};
     uint64_t ext7[32768]{};
 
-    // (1, 4) block on 7 vertices (7 x 35 = 245 unordered-complement pairs? 7 x 10 = 70 ordered pairs -> 35 unordered per root = 245? Wait: 7 * C(6,3) = 140 ordered -> 70 unordered pairs!)
+    // (1, 4) block on 7 vertices (7 roots x 10 unordered 3+3 leaf splits = 70 events; 70 * 72 = 5040)
     struct OneEvent { uint8_t r; uint64_t m_u, m_v; int pos_u[4], pos_v[4]; };
     int16_t canon41_idx[16]{};
     int ut14[7][7]{};

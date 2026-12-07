@@ -6,19 +6,19 @@
 
 This repository contains the pure-kernel **`Lean 4` (`v4.36.0`)** formalization and the standalone **zero-float 128-bit integer verification suite** for our improved upper bound on Turán's tetrahedron density $\pi(K_4^{(3)})$:
 
-$$\pi\bigl(K_4^{(3)}\bigr) \le \frac{199892159469878348703231}{358400000000000000000000} = 0.557734819949437410\dots < 0.55773482,$$
+$$\pi\bigl(K_4^{(3)}\bigr) \le \frac{199892159469878348703231}{358400000000000000000000} = 0.557734819949437356\dots < 0.55773482,$$
 
 improving upon the September 2026 record $\frac{14993367693127837}{26880000000000000} \approx 0.5577889767$ of Jeong, Park, Im, Lee, and Yang (`arXiv:2609.27495`) by $-0.000054156729426$.
 
 ## Summary of Certified Four-Stage Hierarchy
 
-| Stage | Certified Interval $[B_{\mathrm{lo}}, B_{\mathrm{hi}}]$ | SOS Factor Rows | Exact Rational Upper Bound | Decimal ($18$ digits) |
+| Stage | Certified Interval $[B_{\mathrm{lo}}, B_{\mathrm{hi}}]$ | SOS Factor Rows | Exact Rational Upper Bound | Truncated Decimal ($18$ digits) |
 | :--- | :--- | :---: | :--- | :---: |
-| Prior (`arXiv:2609.27495`) | Unconditional (`M7-all5`) | --- | `14993367693127837 / 26880000000000000` | `0.557788976678862958` |
-| **Stage 1** | Unconditional ($\mathcal{F}^1_4 + K_{5,\mathbb{Z}}$) | `939` | `89956918823220761 / 161280000000000000` | `0.557768593893977926` |
-| **Stage 2** | `[11153/20000, 557769/1000000]` | `1901` | `285560587885274041243 / 512000000000000000000` | `0.557735523213425899` |
-| **Stage 3** | `[2788503/5000000, 1394339/2500000]` | `1872` | `1427801678724889963751 / 2560000000000000000000` | `0.557735030751910110` |
-| **Stage 4** | `[111543/200000, 5577351/10000000]` | `2096` | **`199892159469878348703231 / 358400000000000000000000`** | **`0.557734819949437410`** |
+| Prior (`arXiv:2609.27495`) | Unconditional (`M7-all5`) | --- | `14993367693127837 / 26880000000000000` | `0.557788976678862983` |
+| **Stage 1** | Unconditional ($\mathcal{F}^1_4 + K_{5,\mathbb{Z}}$) | `939` | `89956918823220761 / 161280000000000000` | `0.557768593893977932` |
+| **Stage 2** | `[11153/20000, 557769/1000000]` | `1901` | `285560587885274041243 / 512000000000000000000` | `0.557735523213425861` |
+| **Stage 3** | `[2788503/5000000, 1394339/2500000]` | `1872` | `1427801678724889963751 / 2560000000000000000000` | `0.557735030751910142` |
+| **Stage 4** | `[111543/200000, 5577351/10000000]` | `2096` | **`199892159469878348703231 / 358400000000000000000000`** | **`0.557734819949437356`** |
 
 ## Repository Structure & Trust Boundary
 
@@ -38,7 +38,7 @@ cd lean4
 lake build
 lake env lean scripts/verify_axioms.lean
 
-# 2. Run standalone zero-float 128-bit integer exhaustive verification (~8 seconds):
+# 2. Run standalone zero-float 128-bit integer exhaustive verification (~22-95s including cold table rebuild):
 cd ..
 python verifier/verify_all_certificates.py
 ```
