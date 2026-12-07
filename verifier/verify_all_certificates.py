@@ -528,24 +528,35 @@ def main():
         for i in range(7):
             ei = np.zeros(7, dtype=object); ei[i] = 1
             Q1_72_mat += 12 * face_num[i] * (np.outer(ei, v3_int) + np.outer(v3_int, ei))
-        q1_72 = np.array([int(Q1_72_mat[i, j]) for i in range(7) for j in range(i, 7)], dtype=np.int64)
+        def to_checked_i64(arr_obj: np.ndarray, label: str) -> np.ndarray:
+            flat = [int(x) for x in np.asarray(arr_obj, dtype=object).ravel()]
+            lo64, hi64 = -(1 << 63), (1 << 63) - 1
+            for v in flat:
+                if not (lo64 <= v <= hi64):
+                    raise OverflowError(f"{label} entry {v} exceeds signed int64 bounds")
+            return np.array(flat, dtype=np.int64)
 
-        Q3_ne = int_factors[7].T.astype(np.int64) @ int_factors[7].astype(np.int64)
-        Q3_ed = int_factors[8].T.astype(np.int64) @ int_factors[8].astype(np.int64)
+        q1_72 = to_checked_i64([Q1_72_mat[i, j] for i in range(7) for j in range(i, 7)], "q1_72")
+
+        Q3_ne = int_factors[7].T.astype(object) @ int_factors[7].astype(object)
+        Q3_ed = int_factors[8].T.astype(object) @ int_factors[8].astype(object)
         q3_8 = np.concatenate([
-            8 * sum(Q3_ne[np.ix_(p, p)] for p in perms35[0]).ravel(),
-            8 * sum(Q3_ed[np.ix_(p, p)] for p in perms35[1]).ravel(),
-        ]).astype(np.int64)
+            to_checked_i64(8 * sum(Q3_ne[np.ix_(p, p)] for p in perms35[0]), "q3_8_ne"),
+            to_checked_i64(8 * sum(Q3_ed[np.ix_(p, p)] for p in perms35[1]), "q3_8_ed"),
+        ])
 
-        Q5_mats = [(int_factors[9 + t].T.astype(np.int64) @ int_factors[9 + t].astype(np.int64)) for t in range(23)]
+        Q5_mats = [(int_factors[9 + t].T.astype(object) @ int_factors[9 + t].astype(object)) for t in range(23)]
         q5_sym2 = np.concatenate([
-            (sum((Q5_mats[t][np.ix_(fp, fp)] for fp in aut_perms56[t]),
-                 start=np.zeros((dims56[t], dims56[t]), dtype=np.int64)) * 2).ravel()
+            to_checked_i64(
+                sum((Q5_mats[t][np.ix_(fp, fp)] for fp in aut_perms56[t]),
+                    start=np.zeros((dims56[t], dims56[t]), dtype=object)) * 2,
+                f"q5_sym2_{t}",
+            )
             for t in range(23)
-        ]).astype(np.int64)
+        ])
 
-        w_r4_144 = np.array([144 * x for x in w_r4_num], dtype=np.int64)
-        w_df5_48 = np.array([48 * x for x in w_df5_num], dtype=np.int64)
+        w_r4_144 = to_checked_i64([144 * x for x in w_r4_num], "w_r4_144")
+        w_df5_48 = to_checked_i64([48 * x for x in w_df5_num], "w_df5_48")
 
         six_hi = np.empty(964, dtype=np.int64); six_lo = np.empty(964, dtype=np.uint64)
         for h in range(964):
