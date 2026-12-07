@@ -1,0 +1,18 @@
+# Lean 4 build artifacts
+lean4/.lake/
+lean4/axiom_report.txt
+
+# Compiled C++ shared libraries & MSVC intermediates
+verifier/*.dll
+verifier/*.so
+verifier/*.dylib
+verifier/*.lib
+verifier/*.exp
+verifier/*.obj
+*.obj
+*.pdb
+
+# Python caches
+__pycache__/
+*.py[cod]
+.DS_Store

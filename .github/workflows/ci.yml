@@ -1,0 +1,38 @@
+name: Lean 4 Formal Proofs & 128-Bit Zero-Float Certificate Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4 (elan) and build pure-kernel proofs
+        uses: leanprover/lean-action@v1
+        with:
+          project: lean4
+          auto-config: false
+          test: false
+
+      - name: Audit Lean 4 axioms (0 sorryAx, 0 native_decide, standard axioms only)
+        working-directory: lean4
+        run: |
+          lake env lean scripts/verify_axioms.lean | tee axiom_report.txt
+          ! grep -E "sorryAx|ofReduceBool|trustCompiler" axiom_report.txt
+
+      - name: Set up Python 3.12 for 128-bit zero-float certificate verifier
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy and exhaustively verify all 4 certificates over 13,051,375 extensions
+        run: |
+          python -m pip install --upgrade pip numpy
+          python verifier/verify_all_certificates.py

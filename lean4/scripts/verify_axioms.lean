@@ -1,0 +1,36 @@
+import TetrahedronFlagCert
+
+#print axioms TetrahedronFlagCert.quadratic_form_cross_zero_of_diag_zero
+#print axioms TetrahedronFlagCert.rooted_quadratic_nonneg
+#print axioms TetrahedronFlagCert.cauchy_schwarz_null_orthogonal
+#print axioms TetrahedronFlagCert.higher_order_degree_stationarity
+#print axioms TetrahedronFlagCert.downward_kernel_degree_vanishing
+#print axioms TetrahedronFlagCert.bootstrap_variance_nonneg
+#print axioms TetrahedronFlagCert.bootstrap_quotient_lower_nonneg
+#print axioms TetrahedronFlagCert.bootstrap_quotient_upper_nonneg
+#print axioms TetrahedronFlagCert.bootstrap_step_soundness
+#print axioms TetrahedronFlagCert.sumInt_le_length_mul
+#print axioms TetrahedronFlagCert.sumInt_le_of_one_slack
+#print axioms TetrahedronFlagCert.hereditary_pruning_soundness
+#print axioms TetrahedronFlagCert.dotInt_le_max_mul_sum
+#print axioms TetrahedronFlagCert.sosQuadraticEval_nonneg
+#print axioms TetrahedronFlagCert.joint_hereditary_split_soundness
+#print axioms TetrahedronFlagCert.two_mul_le_add_sq
+#print axioms TetrahedronFlagCert.sosEntryEval_two_le_diag_sum
+#print axioms TetrahedronFlagCert.flags41_all_k4free
+#print axioms TetrahedronFlagCert.flags41_lifted_degree_formula
+#print axioms TetrahedronFlagCert.flags50_all_k4free
+#print axioms TetrahedronFlagCert.flags51_all_k4free
+#print axioms TetrahedronFlagCert.all_23_fibers_partition_unity
+#print axioms TetrahedronFlagCert.k5_rows_annihilate_downward_averaging
+#print axioms TetrahedronFlagCert.k5_full_rank_40
+#print axioms TetrahedronFlagCert.stage1_beats_prior_record
+#print axioms TetrahedronFlagCert.stage1_le_stage2_Bhi
+#print axioms TetrahedronFlagCert.stage2_beats_stage1
+#print axioms TetrahedronFlagCert.stage2_le_stage3_Bhi
+#print axioms TetrahedronFlagCert.stage3_beats_stage2
+#print axioms TetrahedronFlagCert.stage3_le_stage4_Bhi
+#print axioms TetrahedronFlagCert.stage4_beats_stage3
+#print axioms TetrahedronFlagCert.stage4_lt_55773482
+#print axioms TetrahedronFlagCert.stage4_beats_prior_record
+#print axioms TetrahedronFlagCert.four_stage_unconditional_turan_bound

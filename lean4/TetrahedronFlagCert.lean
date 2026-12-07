@@ -1,0 +1,3 @@
+import TetrahedronFlagCert.AlgebraicHierarchy
+import TetrahedronFlagCert.KernelK5Cert
+import TetrahedronFlagCert.RecordComparison

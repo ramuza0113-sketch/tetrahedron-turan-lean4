@@ -1,0 +1,10 @@
+name = "tetrahedron_flag_cert"
+version = "1.0.0"
+defaultTargets = ["TetrahedronFlagCert"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "TetrahedronFlagCert"
