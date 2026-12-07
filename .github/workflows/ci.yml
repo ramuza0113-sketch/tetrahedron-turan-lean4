@@ -15,11 +15,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Lean 4 (elan) and build pure-kernel proofs
-        uses: leanprover/lean-action@v1
-        with:
-          project: lean4
-          auto-config: false
-          test: false
+        working-directory: lean4
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lake" build
 
       - name: Audit Lean 4 axioms (0 sorryAx, 0 native_decide, standard axioms only)
         working-directory: lean4
